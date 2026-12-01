@@ -979,21 +979,18 @@ function esc(s){ return (s===null||s===undefined) ? '' : String(s).replace(/[&<>
 
 const FULL_LEFT_COLS = [
   {key:'n', label:'N°', width:38},
-  {key:'nave', label:'NAVES', width:150},
-  {key:'agencia', label:'AGENCIA', width:74},
-  {key:'cliente', label:'CLIENTE', width:118},
+  {key:'nave', label:'NAVES', width:190},
+  {key:'cliente', label:'CLIENTE', width:150},
   {key:'faena', label:'FAENA', width:78},
-  {key:'producto', label:'PRODUCTO', width:140},
+  {key:'producto', label:'PRODUCTO', width:180},
   {key:'tons', label:'TONS', width:58},
   {key:'eta', label:'ETA', width:78},
-  {key:'etb', label:'ETB', width:78},
   {key:'etd', label:'ETD', width:78},
 ];
 const CLIENT_LEFT_COLS = [
   {key:'n', label:'N°', width:40},
   {key:'nave', label:'NAVES', width:190},
   {key:'eta', label:'ETA', width:90},
-  {key:'etb', label:'ETB', width:90},
   {key:'etd', label:'ETD', width:90},
 ];
 function getLeftCols(){ return window.__clientView ? CLIENT_LEFT_COLS : FULL_LEFT_COLS; }
@@ -1030,7 +1027,6 @@ function buildMobileCards(el, siteKey, siteLabel, relevant, headHtml){
         <button type="button" class="del" data-site="${siteKey}" data-n="${v.n}" title="Eliminar">✕</button>
       </div>` : '';
     const detailRows = clientView ? '' : `
-      <div class="card-row"><span>Agencia</span><b>${esc(v.agencia||'—')}</b></div>
       <div class="card-row"><span>Cliente</span><b>${esc(v.cliente||'—')}</b></div>
       <div class="card-row"><span>Faena</span><b>${esc(v.faena||'—')}</b></div>
       <div class="card-row"><span>Producto</span><b>${esc(v.producto||'—')}</b></div>
@@ -1044,7 +1040,6 @@ function buildMobileCards(el, siteKey, siteLabel, relevant, headHtml){
       <div class="card-n">N° ${v.n}</div>
       ${detailRows}
       <div class="card-row"><span>ETA</span><b>${v.eta ? fmtShort(parseDate(v.eta)) : '—'}</b></div>
-      <div class="card-row"><span>ETB</span><b>${v.etb ? fmtShort(parseDate(v.etb)) : '—'}</b></div>
       <div class="card-row"><span>ETD</span><b>${v.etd ? fmtShort(parseDate(v.etd)) : '—'}</b></div>
       ${giraNote}
     </div>`;
